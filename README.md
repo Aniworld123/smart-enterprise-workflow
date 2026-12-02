@@ -22,6 +22,9 @@ Giao diện **cam – trắng**, song ngữ **Tiếng Việt / English**, chạy
 - **AI Assistant**
   - Hỏi đáp về đề xuất quá hạn, nút thắt phê duyệt, tiến độ ngân sách.
   - AI rà soát rủi ro, gợi ý luồng duyệt, soạn dàn ý tờ trình.
+- **Hình minh họa & nhận diện**
+  - Bộ minh họa AI tone cam – trắng: nhà máy thông minh, trợ lý AI và empty state.
+  - Tối ưu WebP, responsive, có alt text song ngữ và dark-mode treatment.
 - **Tiện ích**
   - Tìm kiếm, lọc, xuất CSV, dark mode, responsive mobile.
   - Dữ liệu demo có thể khôi phục trong mục Cài đặt.

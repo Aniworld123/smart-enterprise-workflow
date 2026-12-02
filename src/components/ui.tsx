@@ -3,6 +3,7 @@ import { classNames, formatDate, formatDateTime, formatMoney, hoursUntil } from 
 import type { Language, Priority, Proposal, ProposalStatus } from '../types';
 import { useApp, useT } from '../store/AppContext';
 import { AlertTriangle, CheckCircle2, Clock3, FileSignature, XCircle, PencilLine, LoaderCircle, FileEdit } from 'lucide-react';
+import emptyProposalsIllustration from '../assets/illustrations/empty-proposals.webp';
 
 export function Avatar({ userId, size = 34 }: { userId: string; size?: number }) {
   const { userById, state } = useApp();
@@ -97,10 +98,22 @@ export function DateText({ iso, time = false }: { iso: string; time?: boolean })
   return <>{time ? formatDateTime(iso, state.language) : formatDate(iso, state.language)}</>;
 }
 
-export function EmptyState({ text }: { text?: string }) {
+export function EmptyState({ text, illustration }: { text?: string; illustration?: string }) {
   const t = useT();
+  if (illustration) {
+    return (
+      <div className="empty-state illustrated-empty">
+        <img src={illustration} alt="" loading="lazy" />
+        <p>{text ?? t('empty')}</p>
+      </div>
+    );
+  }
   return <div className="empty-state">{text ?? t('empty')}</div>;
 }
+
+export const illustrations = {
+  emptyProposals: emptyProposalsIllustration,
+};
 
 export function Modal({ open, onClose, title, children, width = 720 }: { open: boolean; onClose: () => void; title: string; children: React.ReactNode; width?: number }) {
   if (!open) return null;

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Download, Eye, FileSignature, Filter, Plus, Trash2 } from 'lucide-react';
 import { useApp, useT, users } from '../store/AppContext';
-import { Avatar, DateText, EmptyState, Money, PriorityBadge, ProgressBar, StatusBadge, SlaText, proposalProgress } from '../components/ui';
+import { Avatar, DateText, EmptyState, Money, PriorityBadge, ProgressBar, StatusBadge, SlaText, illustrations, proposalProgress } from '../components/ui';
 import type { ProposalStatus } from '../types';
 
 type FilterKey = 'all' | 'mine' | 'overdue' | 'pending' | 'approved' | 'rejected';
@@ -75,7 +75,7 @@ export function Proposals({
         ))}
       </div>
       <div className="card table-card">
-        {filtered.length === 0 ? <EmptyState text={t('noResults')} /> : (
+        {filtered.length === 0 ? <EmptyState text={t('noResults')} illustration={illustrations.emptyProposals} /> : (
           <div className="table-wrap">
             <table className="data-table">
               <thead>

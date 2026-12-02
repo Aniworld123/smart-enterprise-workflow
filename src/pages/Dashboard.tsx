@@ -2,6 +2,7 @@ import { AlertTriangle, ArrowRight, CheckCircle2, Clock3, FileSignature, Trendin
 import { useApp, useT, users } from '../store/AppContext';
 import { Avatar, DateText, KpiCard, Money, PriorityBadge, ProgressBar, SectionHeader, SlaText, StatusBadge, proposalProgress } from '../components/ui';
 import type { PageKey } from '../components/Layout';
+import dashboardHero from '../assets/illustrations/dashboard-hero.webp';
 
 export function Dashboard({ onNavigate, onOpenProposal }: { onNavigate: (p: PageKey) => void; onOpenProposal: (id: string) => void }) {
   const { state } = useApp();
@@ -23,16 +24,20 @@ export function Dashboard({ onNavigate, onOpenProposal }: { onNavigate: (p: Page
 
   return (
     <div className="page">
-      <div className="page-heading">
-        <div>
+      <section className="hero-banner">
+        <div className="hero-copy">
+          <span className="chip hero-chip"><Sparkles size={14} /> {t('aiInsight')}</span>
           <h1>{t('welcome')}, {lang === 'vi' ? 'Minh Anh' : 'Minh Anh'} 👋</h1>
           <p>{t('welcomeSub')}</p>
+          <div className="heading-actions">
+            <span className="chip"><Clock3 size={14} /> <DateText iso={new Date().toISOString()} /></span>
+            <button className="btn btn-secondary" onClick={() => onNavigate('tracking')}><GitBranch size={15} /> {t('nav_tracking')}</button>
+          </div>
         </div>
-        <div className="heading-actions">
-          <span className="chip"><Clock3 size={14} /> <DateText iso={new Date().toISOString()} /></span>
-          <button className="btn btn-secondary" onClick={() => onNavigate('tracking')}><GitBranch size={15} /> {t('nav_tracking')}</button>
+        <div className="hero-art">
+          <img src={dashboardHero} alt={lang === 'vi' ? 'Minh họa nhà máy thông minh và luồng phê duyệt' : 'Smart factory and approval workflow illustration'} />
         </div>
-      </div>
+      </section>
 
       <div className="kpi-grid">
         <KpiCard label={t('kpi_total')} value={proposals.length} sub={`${pending.length} ${t('filterPending').toLowerCase()}`} icon={<FileSignature size={20} />} tone="orange" />

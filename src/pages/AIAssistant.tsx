@@ -3,6 +3,7 @@ import { Bot, Send, Sparkles, User, AlertTriangle, CheckCircle2, FileSignature, 
 import { useApp, useT, users } from '../store/AppContext';
 import { Money, SectionHeader } from '../components/ui';
 import { classNames } from '../lib/i18n';
+import aiAssistantIllustration from '../assets/illustrations/ai-assistant.webp';
 
 interface Message {
   id: string;
@@ -136,6 +137,10 @@ export function AIAssistant({ onOpen }: { onOpen: (id: string) => void }) {
           </div>
         </section>
         <aside className="ai-sidebar">
+          <div className="card ai-visual-card">
+            <img src={aiAssistantIllustration} alt={lang === 'vi' ? 'Trợ lý AI điều phối workflow' : 'AI workflow assistant illustration'} />
+            <div className="ai-visual-caption"><Sparkles size={14} /> {t('aiAssistantSub')}</div>
+          </div>
           <div className="card">
             <SectionHeader title={t('aiSources')} action={<Sparkles size={16} className="icon-orange" />} />
             <div className="source-list">
